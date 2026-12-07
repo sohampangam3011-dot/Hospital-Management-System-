@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Clinical Workflow System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>HospitalCare</h1>
+            <p>Clinical Workflow Management System</p>
+        </div>
+        <span class="status">System Online</span>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <h3>MAIN MENU</h3>
+            <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+            <button class="nav-btn" data-page="patients">Patients</button>
+            <button class="nav-btn" data-page="appointments">Appointments</button>
+            <button class="nav-btn" data-page="workflow">Clinical Workflow</button>
+            <button class="nav-btn" data-page="beds">Bed Management</button>
+            <button class="nav-btn" data-page="billing">Billing</button>
+        </aside>
+
+        <main class="content">
+            <section id="dashboard" class="page">
+                <h2>Dashboard</h2>
+                <p class="muted">Hospital activity overview</p>
+
+                <div class="stats">
+                    <article class="stat-card">
+                        <span>Total Patients</span>
+                        <strong id="totalPatients">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span>Waiting Patients</span>
+                        <strong id="waitingPatients">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span>Appointments</span>
+                        <strong id="totalAppointments">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span>Occupied Beds</span>
+                        <strong id="occupiedBeds">0 / 20</strong>
+                    </article>
+                </div>
+
+                <div class="panel">
+                    <h3>Recent Patients</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>Name</th><th>Age</th><th>Department</th></tr>
+                            </thead>
+                            <tbody id="recentPatients"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="patients" class="page hidden">
+                <h2>Patient Management</h2>
+                <div class="panel">
+                    <h3>Register Patient</h3>
+                    <form id="patientForm" class="form-grid">
+                        <label>Full Name
+                            <input id="patientName" required maxlength="80">
+                        </label>
+                        <label>Age
+                            <input id="patientAge" type="number" min="0" max="120" required>
+                        </label>
+                        <label>Department
+                            <select id="patientDepartment">
+                                <option>General Medicine</option>
+                                <option>Cardiology</option>
+                                <option>Neurology</option>
+                                <option>Orthopedics</option>
+                                <option>Pediatrics</option>
+                                <option>Emergency</option>
+                            </select>
+                        </label>
+                        <button class="primary" type="submit">Register Patient</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Patient Records</h3>
+                        <input id="patientSearch" placeholder="Search patients...">
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>Name</th><th>Age</th><th>Department</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="patientRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="appointments" class="page hidden">
+                <h2>Appointment Scheduling</h2>
+                <div class="panel">
+                    <h3>Book Appointment</h3>
+                    <form id="appointmentForm" class="form-grid">
+                        <label>Patient
+                            <select id="appointmentPatient" required></select>
+                        </label>
+                        <label>Doctor Name
+                            <input id="appointmentDoctor" required maxlength="80">
+                        </label>
+                        <label>Date
+                            <input id="appointmentDate" type="date" required>
+                        </label>
+                        <label>Time
+                            <input id="appointmentTime" type="time" required>
+                        </label>
+                        <button class="primary" type="submit">Book Appointment</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Scheduled Appointments</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="appointmentRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="workflow" class="page hidden">
+                <h2>Clinical Workflow</h2>
+                <div class="panel">
+                    <h3>Update Patient Status</h3>
+                    <form id="workflowForm" class="form-grid">
+                        <label>Patient
+                            <select id="workflowPatient" required></select>
+                        </label>
+                        <label>Current Stage
+                            <select id="workflowStatus">
+                                <option>Registered</option>
+                                <option>Waiting</option>
+                                <option>Consultation</option>
+                                <option>Lab Tests</option>
+                                <option>Treatment</option>
+                                <option>Completed</option>
+                            </select>
+                        </label>
+                        <button class="primary" type="submit" id="updateWorkflow">Update Status</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <h3>Patient Workflow Records</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Patient ID</th><th>Patient Name</th><th>Status</th></tr></thead>
+                            <tbody id="workflowRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="beds" class="page hidden">
+                <h2>Bed Management</h2>
+                <div class="panel">
+                    <p class="muted">Select an available bed to allocate it. Select an occupied bed to release it.</p>
+                    <div id="bedGrid" class="bed-grid"></div>
+                </div>
+            </section>
+
+            <section id="billing" class="page hidden">
+                <h2>Billing & Payments</h2>
+                <div class="panel bill-panel">
+                    <h3>Calculate Patient Bill</h3>
+                    <form id="billingForm">
+                        <label>Consultation Fee (₹)
+                            <input id="billConsultation" type="number" min="0" step="0.01" value="500" required>
+                        </label>
+                        <label>Lab Test Charges (₹)
+                            <input id="billTests" type="number" min="0" step="0.01" value="300" required>
+                        </label>
+                        <label>Medicine Charges (₹)
+                            <input id="billMedicine" type="number" min="0" step="0.01" value="200" required>
+                        </label>
+                        <button class="primary" type="submit">Calculate Total</button>
+                    </form>
+                    <div id="billResult" class="bill-result">Total: ₹1,000.00</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>HospitalCare Demo · Use fictional patient information only</footer>
+</body>
+</html>
